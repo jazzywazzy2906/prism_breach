@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PIEZO // GRID — Piezoelectric Energy-Harvesting Laser Security Maze</title>
+  <meta name="description" content="Interactive hardware telemetry, physics yield estimator, and scroll-scrubbed 3D digital art showcase for a walk-in Piezoelectric Energy-Harvesting Laser Security Maze." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PIEZO GRID" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-hairline" id="globalScrollBar"></div>
+
+  <!-- A. HEADER (Absolute Top) -->
+  <header class="site-header" role="banner">
+    <a href="#top" class="brand-link" aria-label="PIEZO GRID Home">
+      <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="26.5" height="26.5" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+        <line x1="1" y1="21" x2="27" y2="7" stroke="#52a8ff" stroke-width="1.35"/>
+        <line x1="1" y1="9" x2="27" y2="23" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+        <circle cx="9" cy="16.5" r="2.3" fill="#62c073"/>
+        <circle cx="19" cy="11.5" r="2.3" fill="#FFFFFF"/>
+      </svg>
+      <span>PIEZO // GRID</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <a href="#journey">Sequence</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#telemetry">Telemetry</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#bom">BOM</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-square-ghost pwa-install-btn" id="pwaInstallBtn" title="Install PIEZO GRID as standalone PWA">
+        <span class="status-dot dot-green"></span>
+        <span>INSTALL PWA</span>
+      </button>
+      <button type="button" class="btn-square" id="headerSimulateBtn" title="Trigger simulated footfall (Shortcut: Space)">
+        <span>Simulate Step</span>
+        <svg class="arrow-diag" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        </svg>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="openMobileMenu" aria-label="Open navigation menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5H16M2 9H16M2 13H16" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Menu -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="brand-link">PIEZO // GRID</span>
+      <button type="button" class="mobile-menu-btn" style="display:inline-flex;" id="closeMobileMenu" aria-label="Close navigation menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3L15 15M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="#journey" class="mobile-nav-link">Scroll Sequence <span class="font-mono" style="font-size:13px; color:var(--accent-blue);">00</span></a>
+      <a href="#calculator" class="mobile-nav-link">Yield Calculator <span class="font-mono" style="font-size:13px; color:var(--accent-blue);">01</span></a>
+      <a href="#telemetry" class="mobile-nav-link">Signal Telemetry <span class="font-mono" style="font-size:13px; color:var(--accent-blue);">02</span></a>
+      <a href="#architecture" class="mobile-nav-link">Architecture <span class="font-mono" style="font-size:13px; color:var(--accent-blue);">03</span></a>
+      <a href="#bom" class="mobile-nav-link">Hardware BOM <span class="font-mono" style="font-size:13px; color:var(--accent-blue);">04</span></a>
+    </nav>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btn-square btn-square-lg" id="mobileSimulateBtn" style="width:100%;">
+        <span>Simulate Step</span>
+        <svg class="arrow-diag" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="font-mono" style="font-size:11px; color:var(--text-muted);" id="drawerPwaStatus">PWA READY :: OFFLINE-CAPABLE SHELL</div>
+    </div>
+  </div>
+
+  <!-- B. HERO SECTION (100svh 3D Perspective Digital Art Corridor) -->
+  <section class="hero" id="top">
+    <div class="hero-canvas-wrap" id="heroCanvasWrap">
+      <canvas id="heroTunnelCanvas" aria-label="Interactive 3D piezoelectric laser security corridor"></canvas>
+    </div>
+    <div class="hero-top-fade"></div>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-content">
+      <div class="hero-status-bar ha-1">
+        <span class="v-chip"><span class="status-dot dot-green dot-pulse"></span><span>HARVESTING</span></span>
+        <span class="v-chip" id="heroLaserChip"><span class="status-dot dot-green" id="heroLaserDot"></span><span id="heroLaserLabel">LASER ARMED</span></span>
+        <span class="v-chip v-chip-muted"><span class="status-dot dot-blue"></span><span id="pwaStatusChip">PWA // OFFLINE READY</span></span>
+      </div>
+
+      <h1 class="headline-fluid ha-2">
+        Harvesting kinetic footfalls inside a 5m × 1.25m laser security corridor.
+      </h1>
+
+      <p class="hero-subtext ha-3">
+        30 parallel 34mm piezoelectric discs cushioned in 60 GSM bubble wrap, rectified via 1N4007 bridge logic and monitored in real time by Arduino Uno R3.
+      </p>
+
+      <div class="hero-cta-row ha-4">
+        <a href="#calculator" class="btn-square btn-square-lg">
+          <span>Launch Yield Estimator</span>
+          <svg class="arrow-diag" style="width:14px; height:14px;" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+        </a>
+
+        <button type="button" class="btn-square-ghost" id="heroBreachToggle">
+          <span class="status-dot dot-muted" id="heroBreachBtnDot"></span>
+          <span id="heroBreachBtnText">TEST TRIPWIRE BREACH</span>
+        </button>
+
+        <div class="hero-hud-readout" aria-live="polite">
+          <div class="hud-stat">
+            <span class="hud-stat-label">SESSION STEPS</span>
+            <span class="hud-stat-val" id="hudStepCount">0014</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">LAST PULSE</span>
+            <span class="hud-stat-val is-blue" id="hudLastPulse">210 µA</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">CAP BANK V</span>
+            <span class="hud-stat-val is-green" id="hudCapVolt">2.42 V</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. 4-COLUMN BORDER-CONNECTED METRICS GRID -->
+  <section class="metrics-strip" aria-label="Core Hardware Specifications">
+    <div class="metrics-grid">
+      <div class="metric-cell reveal">
+        <div class="metric-value-row"><span class="metric-number">30</span><span class="metric-unit">discs</span></div>
+        <p class="metric-desc">34mm piezo elements wired in parallel</p>
+      </div>
+      <div class="metric-cell reveal">
+        <div class="metric-value-row"><span class="metric-number">1.50</span><span class="metric-unit">mA</span></div>
+        <p class="metric-desc">Peak theoretical current burst (30-disc simultaneous)</p>
+      </div>
+      <div class="metric-cell reveal">
+        <div class="metric-value-row"><span class="metric-number">6.25</span><span class="metric-unit">m²</span></div>
+        <p class="metric-desc">5m × 1.25m walk-in laser-LDR corridor footprint</p>
+      </div>
+      <div class="metric-cell reveal">
+        <div class="metric-value-row"><span class="metric-number">1.4</span><span class="metric-unit">V</span></div>
+        <p class="metric-desc">1N4007 full-bridge forward rectification drop</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTINUOUS SCROLL-SCRUBBED DIGITAL ART MASTER SEQUENCE -->
+  <section class="scroll-cinema-track" id="journey" aria-label="Scroll-driven 3D hardware digital art sequence">
+    <div class="scroll-cinema-sticky">
+      <canvas id="scrollArtCanvas"></canvas>
+      <div class="cinema-vignette"></div>
+
+      <div class="cinema-topbar">
+        <div class="cinema-topbar-row">
+          <span class="v-chip"><span class="status-dot dot-blue dot-pulse"></span><span>SCROLL SEQUENCE</span></span>
+          <span class="font-mono" style="font-size:16px; letter-spacing:-0.8px;" id="cinemaTopPct">000%</span>
+        </div>
+        <div class="cinema-act-pills" id="cinemaActPills">
+          <button type="button" class="act-pill-btn is-active" data-target="0.06">01 CORRIDOR</button>
+          <button type="button" class="act-pill-btn" data-target="0.30">02 FLOOR STACK</button>
+          <button type="button" class="act-pill-btn" data-target="0.52">03 KINETIC WAVE</button>
+          <button type="button" class="act-pill-btn" data-target="0.74">04 RECTIFIER</button>
+          <button type="button" class="act-pill-btn" data-target="0.95">05 UNO R3 GRID</button>
+        </div>
+      </div>
+
+      <div class="cinema-bottom-hud">
+        <div class="cinema-caption-card">
+          <div class="cinema-stage-tag">
+            <span class="status-dot dot-blue dot-pulse" id="cinemaStageDot"></span>
+            <span id="cinemaStageTag">ACT 01 / 05 :: ARCHITECTURAL ENVELOPE</span>
+          </div>
+          <h2 class="cinema-stage-title" id="cinemaStageTitle">5.0m × 1.25m × 3.0m Laser Security Corridor</h2>
+          <p class="cinema-stage-desc" id="cinemaStageDesc">Scroll smoothly to progress through the generative hardware sequence as dual optical laser-LDR tripwire beams ignite across the 6.25 m² walkway.</p>
+          <div class="cinema-telemetry-strip">
+            <span id="cinemaMetricL">FOOTPRINT 6.25 m²</span>
+            <span id="cinemaMetricM" style="color:var(--accent-blue);">BEAMS 2 × LASER-LDR</span>
+            <span id="cinemaMetricR" style="color:var(--accent-green);">FRAME BAMBOO + CARDBOARD</span>
+          </div>
+        </div>
+
+        <div class="cinema-progress-panel">
+          <div class="cinema-pct-big" id="cinemaPctBig">000%</div>
+          <div class="cinema-scrub-bar"><div class="cinema-scrub-fill" id="cinemaScrubFill"></div></div>
+          <div class="cinema-interact-hint">DRAG HORIZONTALLY TO ORBIT · TAP FOR PULSE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. INTERACTIVE CURRENT & POWER CALCULATOR (#calculator) -->
+  <section class="section-block" id="calculator">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker"><span class="status-dot dot-blue"></span><span>01 // REAL-TIME PHYSICS ENGINE</span></div>
+          <h2 class="section-title" style="margin-top:8px;">Current &amp; Energy Yield Estimator</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="v-chip"><span class="status-dot dot-green"></span><span>PARALLEL BUS: 2 × 15 DISCS</span></span>
+          <span class="v-chip v-chip-muted"><span>V_NET: 2.4V DC</span></span>
+        </div>
+      </div>
+
+      <div class="calc-card reveal">
+        <div class="calc-controls-pane">
+          <div class="calc-pane-header">
+            <span class="font-mono" style="font-size:11px; color:var(--text-muted);">INPUT PARAMETERS</span>
+            <button type="button" class="btn-square-ghost" id="resetCalcBtn" style="min-height:34px; padding:4px 10px;">RESET</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="sliderDiscs" class="control-label">Active Piezo Discs Struck per Footfall</label>
+              <span class="control-readout" id="valDiscs">6 discs</span>
+            </div>
+            <input type="range" id="sliderDiscs" class="hw-slider" min="1" max="30" step="1" value="6" />
+            <div class="control-hint"><span>1 disc (toe edge)</span><span>30 discs (full array)</span></div>
+          </div>
+
+          <div class="disc-pad-wrap">
+            <div class="disc-pad-head">
+              <span>TAP INDIVIDUAL 34MM PIEZO DISCS</span>
+              <span id="discPadCount" style="color:var(--accent-green);">6/30 ON</span>
+            </div>
+            <div class="disc-mats-split">
+              <div class="disc-mat-box">
+                <span class="disc-mat-label">MAT_A [01–15]</span>
+                <div class="disc-mat-grid" id="matAGrid"></div>
+              </div>
+              <div class="disc-mat-box">
+                <span class="disc-mat-label">MAT_B [16–30]</span>
+                <div class="disc-mat-grid" id="matBGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="sliderCadence" class="control-label">Footstep Cadence</label>
+              <span class="control-readout" id="valCadence">60 steps/min</span>
+            </div>
+            <input type="range" id="sliderCadence" class="hw-slider" min="10" max="120" step="1" value="60" />
+            <div class="control-hint"><span>10 steps/min</span><span>120 steps/min</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span class="control-label">Impact Force Profile</span>
+              <span class="control-readout" id="valForce">35 µA / disc</span>
+            </div>
+            <div class="force-toggle-grid" role="group" aria-label="Impact Force Profile">
+              <button type="button" class="btn-square-ghost force-btn" data-force="18">
+                <span class="force-btn-title">Light Walk</span>
+                <span class="force-btn-val">18 µA/disc</span>
+              </button>
+              <button type="button" class="btn-square-ghost force-btn is-active" data-force="35">
+                <span class="force-btn-title">Normal Step</span>
+                <span class="force-btn-val">35 µA/disc</span>
+              </button>
+              <button type="button" class="btn-square-ghost force-btn" data-force="50">
+                <span class="force-btn-title">Heavy Stomp</span>
+                <span class="force-btn-val">50 µA/disc</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="sliderVisitors" class="control-label">Daily Exhibition Foot Traffic</label>
+              <span class="control-readout" id="valVisitors">150 visitors/day</span>
+            </div>
+            <input type="range" id="sliderVisitors" class="hw-slider" min="1" max="500" step="1" value="150" />
+            <div class="control-hint"><span>1 visitor (8 steps)</span><span>500 visitors (4,000 steps)</span></div>
+          </div>
+
+          <div class="physics-formula-box">
+            <div><strong>MODEL:</strong> I_peak = N_active × I_disc &nbsp;|&nbsp; t_pulse = 50 ms</div>
+            <div><strong>RECTIFIER:</strong> 3.8V raw − 1.4V (1N4007) = <strong>2.4V net DC</strong></div>
+            <div><strong>STORAGE:</strong> 100 µF bank &nbsp;|&nbsp; 8 steps per 5m traversal</div>
+          </div>
+        </div>
+
+        <div class="calc-outputs-pane">
+          <div class="calc-pane-header">
+            <span class="font-mono" style="font-size:11px; color:var(--text-muted);">LIVE TELEMETRY OUTPUTS</span>
+            <span class="v-chip"><span class="status-dot dot-blue"></span><span id="calcRegimeChip">NOMINAL HARVEST</span></span>
+          </div>
+
+          <div class="peak-banner">
+            <div class="peak-banner-top">
+              <div>
+                <div class="peak-label">Peak Instantaneous Current (I_peak)</div>
+                <div>
+                  <span class="peak-number-main" id="outPeakUa">210 µA</span>
+                  <span class="peak-number-sub" id="outPeakMa">(0.210 mA)</span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div class="peak-label">Utilization</div>
+                <div class="font-mono" style="font-size:17px; color:var(--accent-green);" id="outUtilPct">14.0%</div>
+              </div>
+            </div>
+            <div class="load-bar-track"><div class="load-bar-fill" id="outLoadBar"></div></div>
+            <div class="load-bar-ticks"><span>18 µA</span><span>750 µA</span><span>1,500 µA / 1.50 mA</span></div>
+          </div>
+
+          <div class="telemetry-output-grid">
+            <div class="output-cell">
+              <span class="output-cell-label">Sustained Avg Current</span>
+              <span class="output-cell-val is-blue" id="outAvgCurrent">10.50 µA</span>
+              <span class="output-cell-meta" id="outDutyCycle">5.0% duty @ 1.00 Hz</span>
+            </div>
+            <div class="output-cell">
+              <span class="output-cell-label">Energy / Footstep</span>
+              <span class="output-cell-val is-green" id="outStepEnergy">0.0252 mJ</span>
+              <span class="output-cell-meta" id="outStepPower">0.504 mW burst (2.4V DC)</span>
+            </div>
+            <div class="output-cell">
+              <span class="output-cell-label">Cap Cycles (100 µF)</span>
+              <span class="output-cell-val" id="outCapCycles">22 / 50</span>
+              <span class="output-cell-meta">steps to 3.3V / 5.0V</span>
+            </div>
+            <div class="output-cell">
+              <span class="output-cell-label">Exhibition Yield / Day</span>
+              <span class="output-cell-val is-green" id="outDailyYield">0.0302 J</span>
+              <span class="output-cell-meta" id="outDailyMah">0.0035 mAh · ~15.1s LED</span>
+            </div>
+          </div>
+
+          <div class="scope-box">
+            <div class="scope-header">
+              <span>OSCILLOSCOPE :: CH1 AC / CH2 1N4007 DC</span>
+              <div class="scope-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-blue);"></span>3.8V AC</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-green);"></span>2.4V DC</span>
+              </div>
+            </div>
+            <canvas id="scopeCanvas" width="600" height="94" aria-label="Live voltage rectification oscilloscope"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. HARDWARE SIGNAL & EVENT STREAM (#telemetry) -->
+  <section class="section-block" id="telemetry">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker"><span class="status-dot dot-green"></span><span>02 // HARDWARE SIGNAL TRACE</span></div>
+          <h2 class="section-title" style="margin-top:8px;">Arduino Uno R3 Event &amp; Span Waterfall</h2>
+        </div>
+      </div>
+
+      <div class="trace-card reveal">
+        <div class="trace-header">
+          <div class="trace-header-chips">
+            <span class="v-chip"><span class="status-dot dot-blue"></span><span id="traceIdChip">TRACE_ID: UNO_R3_0x8F</span></span>
+            <span class="v-chip v-chip-muted"><span>WINDOW: 1500ms</span></span>
+            <span class="v-chip"><span class="status-dot dot-green" id="traceSystemDot"></span><span id="traceSystemLabel">ARMED // NOMINAL</span></span>
+          </div>
+          <div class="trace-header-actions">
+            <button type="button" class="btn-square-ghost" id="traceSimStepBtn">CAPTURE STEP</button>
+            <button type="button" class="btn-square-ghost" id="traceReplayBtn">REPLAY SWEEP</button>
+            <button type="button" class="btn-square-ghost" id="traceBreachBtn">
+              <span class="status-dot dot-muted" id="traceBreachDot"></span>
+              <span id="traceBreachLabel">SIMULATE BREACH</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="trace-body">
+          <aside class="trace-sidebar" aria-label="Captured hardware events">
+            <div class="trace-sidebar-title">CAPTURED EVENTS (8)</div>
+            <div id="traceSidebarList"></div>
+          </aside>
+
+          <div class="trace-table-wrap">
+            <table class="trace-table">
+              <thead>
+                <tr>
+                  <th>SPAN</th>
+                  <th>START</th>
+                  <th>DUR</th>
+                  <th class="timeline-col">TIMELINE (0–1500ms)</th>
+                </tr>
+              </thead>
+              <tbody id="traceTableBody"></tbody>
+            </table>
+
+            <div class="trace-inspector">
+              <div class="inspector-kv-group">
+                <span><span class="inspector-k">SELECTED:</span> <span class="inspector-v is-blue" id="inspId">EVT_01_MAT_A_STEP</span></span>
+                <span><span class="inspector-k">PIN:</span> <span class="inspector-v" id="inspPin">ANALOG A0</span></span>
+                <span><span class="inspector-k">SIGNAL:</span> <span class="inspector-v is-green" id="inspSig">3.80 V pk / 210 µA</span></span>
+              </div>
+              <span class="v-chip"><span class="status-dot dot-green" id="inspStatusDot"></span><span id="inspStatusText">HARVESTING</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. 3-COLUMN BENTO ARCHITECTURE (#architecture) -->
+  <section class="section-block" id="architecture">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker"><span class="status-dot dot-blue"></span><span>03 // SYSTEM ARCHITECTURE</span></div>
+          <h2 class="section-title" style="margin-top:8px;">Mechanical, Power &amp; Embedded Subsystems</h2>
+        </div>
+        <span class="v-chip v-chip-muted"><span>CORRIDOR: 5m × 1.25m × 3m</span></span>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card reveal">
+          <div class="bento-card-header">
+            <span class="font-mono" style="font-size:10px; color:var(--text-muted);">SUBSYSTEM 01 // TRANSDUCER FLOOR</span>
+            <h3 class="bento-card-title">Floor Mat Array &amp; Cushioning</h3>
+            <p class="bento-card-sub">Dual modular walking mats with sustainable substrates and protective elastomer air-cushioning.</p>
+          </div>
+          <div>
+            <div class="subsystem-row">
+              <div class="subsystem-info"><span class="subsystem-name">Mat 1 — Entry Zone Array</span><span class="subsystem-spec">15 × 34mm ceramic discs · Parallel bus</span></div>
+              <span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span>
+            </div>
+            <div class="subsystem-row">
+              <div class="subsystem-info"><span class="subsystem-name">Mat 2 — Exit Zone Array</span><span class="subsystem-spec">15 × 34mm ceramic discs · Parallel bus</span></div>
+              <span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span>
+            </div>
+            <div class="subsystem-row">
+              <div class="subsystem-info"><span class="subsystem-name">60 GSM Bubble-Wrap Cushioning</span><span class="subsystem-spec">+42% disc impact survival · Uniform flex</span></div>
+              <span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span>
+            </div>
+            <div class="subsystem-row">
+              <div class="subsystem-info"><span class="subsystem-name">Sustainable Maze Enclosure</span><span class="subsystem-spec">Cardboard, bamboo struts, salvaged optics</span></div>
+              <span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-card-header">
+            <span class="font-mono" style="font-size:10px; color:var(--text-muted);">SUBSYSTEM 02 // POWER CONDITIONING</span>
+            <h3 class="bento-card-title">Energy Conversion &amp; Load Distribution</h3>
+            <p class="bento-card-sub">Stage-by-stage voltage budget across 1N4007 full-bridge rectification, capacitor storage, and LED draw.</p>
+          </div>
+          <div class="bar-chart-list">
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-title">Raw AC Piezo Burst</span><span class="bar-stat">3.80 V pk · 100%</span></div>
+              <div class="bar-track"><div class="bar-seg-blue" style="width:100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-title">1N4007 Bridge Rectification Loss</span><span class="bar-stat">1.40 V drop · 36.8%</span></div>
+              <div class="bar-track"><div class="bar-seg-muted" style="width:36.8%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-title">Capacitor Bank Net Storage</span><span class="bar-stat">2.00 V retained · 52.6%</span></div>
+              <div class="bar-track"><div class="bar-seg-green" style="width:52.6%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span class="bar-title">Indicator LED Pulsed Draw</span><span class="bar-stat">0.40 V eq · 10.6%</span></div>
+              <div class="bar-track"><div class="bar-seg-blue" style="width:10.6%;"></div></div>
+            </div>
+          </div>
+          <div class="stacked-summary-box">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px;">
+              <span style="color:var(--text-muted);">COMBINED STAGE RATIO</span>
+              <span style="color:var(--accent-green);">63.2% NET RECTIFIED</span>
+            </div>
+            <div class="stacked-summary-bar">
+              <div class="bar-seg-green" style="width:52.6%;"></div>
+              <div class="bar-seg-blue" style="width:10.6%;"></div>
+              <div class="bar-seg-muted" style="width:36.8%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-card-header">
+            <span class="font-mono" style="font-size:10px; color:var(--text-muted);">SUBSYSTEM 03 // EMBEDDED LOGIC</span>
+            <h3 class="bento-card-title">Arduino Uno R3 Firmware Diff</h3>
+            <p class="bento-card-sub">Deterministic loop polling analog piezo harvest events alongside dual Laser-LDR security interrupts.</p>
+          </div>
+          <div class="diff-window">
+            <div class="diff-filebar"><span>src/piezo_maze_uno_r3.ino</span><span style="color:var(--accent-green);">+7 / ~3</span></div>
+            <div class="diff-lines">
+              <div class="diff-line diff-ctx"><span class="diff-ln">14</span><span> const int PIN_PIEZO = A0; // 1N4007 out</span></div>
+              <div class="diff-line diff-add"><span class="diff-ln">15</span><span class="diff-sig-add">+</span><span>const int LDR_1 = A1, LDR_2 = A2;</span></div>
+              <div class="diff-line diff-add"><span class="diff-ln">16</span><span class="diff-sig-add">+</span><span>const int PIN_BUZZER = 8;</span></div>
+              <div class="diff-line diff-ctx"><span class="diff-ln">17</span><span> </span></div>
+              <div class="diff-line diff-ctx"><span class="diff-ln">18</span><span> void loop() {</span></div>
+              <div class="diff-line diff-mod"><span class="diff-ln">19</span><span class="diff-sig-mod">~</span><span>  int vPiezo = analogRead(PIN_PIEZO);</span></div>
+              <div class="diff-line diff-add"><span class="diff-ln">20</span><span class="diff-sig-add">+</span><span>  if (vPiezo &gt; PIEZO_THRESH_ADC) {</span></div>
+              <div class="diff-line diff-mod"><span class="diff-ln">21</span><span class="diff-sig-mod">~</span><span>    logFootstepEvent(vPiezo, millis());</span></div>
+              <div class="diff-line diff-add"><span class="diff-ln">22</span><span class="diff-sig-add">+</span><span>  }</span></div>
+              <div class="diff-line diff-add"><span class="diff-ln">23</span><span class="diff-sig-add">+</span><span>  bool trip1 = analogRead(LDR_1) &lt; 320;</span></div>
+              <div class="diff-line diff-add"><span class="diff-ln">24</span><span class="diff-sig-add">+</span><span>  bool trip2 = analogRead(LDR_2) &lt; 320;</span></div>
+              <div class="diff-line diff-mod"><span class="diff-ln">25</span><span class="diff-sig-mod">~</span><span>  digitalWrite(PIN_BUZZER, trip1 || trip2);</span></div>
+              <div class="diff-line diff-ctx"><span class="diff-ln">26</span><span> }</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. HARDWARE BILL OF MATERIALS (#bom) -->
+  <section class="section-block" id="bom">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker"><span class="status-dot dot-muted"></span><span>04 // HARDWARE BILL OF MATERIALS</span></div>
+          <h2 class="section-title" style="margin-top:8px;">Low-Cost &amp; Sustainable Component Ledger</h2>
+        </div>
+        <span class="v-chip"><span class="status-dot dot-green"></span><span>ALL SUBSYSTEMS VERIFIED</span></span>
+      </div>
+
+      <div class="bom-table-card reveal">
+        <table class="bom-table">
+          <thead>
+            <tr>
+              <th>PART ID</th>
+              <th>COMPONENT</th>
+              <th>QTY</th>
+              <th>SPEC</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--accent-blue);">PZ-34MM</td>
+              <td class="bom-part">Ceramic Piezoelectric Discs</td>
+              <td>30</td>
+              <td>34mm brass-ceramic, wired in 2 × 15 parallel bus</td>
+              <td><span class="v-chip"><span class="status-dot dot-green"></span><span>HARVESTING</span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--accent-blue);">MT-60GSM</td>
+              <td class="bom-part">60 GSM Bubble-Wrap Cushioning</td>
+              <td>2 mats</td>
+              <td>6.25 m² corridor protection, maximizes elastic deflection</td>
+              <td><span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--accent-blue);">DI-1N4007</td>
+              <td class="bom-part">1N4007 Silicon Rectifier Diodes</td>
+              <td>4</td>
+              <td>Full-bridge AC→DC stage, 1.4V dual-diode forward drop</td>
+              <td><span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--accent-blue);">CP-100UF</td>
+              <td class="bom-part">Storage Capacitor Bank &amp; LEDs</td>
+              <td>1 bank</td>
+              <td>100 µF electrolytic buffer feeding pulsed status LEDs</td>
+              <td><span class="v-chip"><span class="status-dot dot-green"></span><span>PASS</span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--accent-blue);">MC-UNO3</td>
+              <td class="bom-part">Arduino Uno R3 Controller</td>
+              <td>1</td>
+              <td>ATmega328P, 10-bit ADC logging + security interrupt logic</td>
+              <td><span class="v-chip"><span class="status-dot dot-green"></span><span>ARMED</span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--accent-blue);">OP-LDR2</td>
+              <td class="bom-part">Dual Laser Diode + LDR Pairs</td>
+              <td>2 pairs</td>
+              <td>Cross-corridor optical beams wired to A1/A2 + buzzer alarm</td>
+              <td><span class="v-chip"><span class="status-dot dot-green"></span><span>ARMED</span></span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--accent-blue);">ST-CORR5</td>
+              <td class="bom-part">Corridor Frame (Cardboard/Bamboo)</td>
+              <td>1 struct</td>
+              <td>5m × 1.25m × 3m walk-in tunnel using salvaged materials</td>
+              <td><span class="v-chip v-chip-muted"><span class="status-dot dot-muted"></span><span>STANDBY</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong style="color:var(--text-primary);">PIEZO // GRID</strong> &nbsp;·&nbsp; WALK-IN PIEZOELECTRIC LASER SECURITY MAZE PWA</div>
+        <div>5.0m × 1.25m × 3.0m &nbsp;·&nbsp; 30 × 34mm PIEZO &nbsp;·&nbsp; UNO_R3</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="step-toast" id="stepToast" role="status" aria-live="polite">
+    <span class="status-dot dot-blue dot-pulse"></span>
+    <span id="stepToastText">STEP CAPTURED :: MAT_A · 210 µA · +0.0252 mJ</span>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>

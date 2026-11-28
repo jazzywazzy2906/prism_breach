@@ -1,0 +1,49 @@
+{
+  "name": "PIEZO // GRID — Piezoelectric Laser Security Maze",
+  "short_name": "PIEZO GRID",
+  "description": "Interactive hardware telemetry, physics yield estimator, and scroll-driven 3D digital art showcase for a walk-in Piezoelectric Energy-Harvesting Laser Security Maze.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["utilities", "education", "developer"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Yield Calculator",
+      "short_name": "Calculator",
+      "description": "Open the live piezoelectric current and energy estimator",
+      "url": "./index.html#calculator",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Signal Telemetry",
+      "short_name": "Telemetry",
+      "description": "Inspect Arduino Uno R3 span waterfall and laser-LDR status",
+      "url": "./index.html#telemetry",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

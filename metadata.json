@@ -1,0 +1,6 @@
+{
+  "name": "PIEZO GRID",
+  "description": "Interactive hardware telemetry, physics yield estimator, and continuous scroll-scrubbed digital art showcase for a walk-in Piezoelectric Energy-Harvesting Laser Security Maze.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

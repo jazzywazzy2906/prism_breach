@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">PIEZO GRID</string>
+    <string name="brand_title">PIEZO // GRID</string>
+    <string name="cta_simulate_step">Simulate Step</string>
+    <string name="cta_launch_estimator">Launch Yield Estimator</string>
+    <string name="cta_test_breach">TEST TRIPWIRE BREACH</string>
+    <string name="cta_reset_breach">RESET TRIPWIRE ALARM</string>
+    <string name="hero_headline">Harvesting kinetic footfalls inside a 5m × 1.25m laser security corridor.</string>
+    <string name="hero_subtext">30 parallel 34mm piezoelectric discs cushioned in 60 GSM bubble wrap, rectified via 1N4007 bridge logic and monitored in real time by Arduino Uno R3.</string>
+    <string name="status_harvesting">HARVESTING</string>
+    <string name="status_laser_armed">LASER ARMED</string>
+    <string name="status_breach_buzzer">BREACH // BUZZER ON</string>
+    <string name="status_adc_badge">UNO_R3 :: ADC 10-BIT</string>
+    <string name="nav_sequence">Sequence</string>
+    <string name="nav_calculator">Calculator</string>
+    <string name="nav_telemetry">Telemetry</string>
+    <string name="nav_architecture">Architecture</string>
+    <string name="nav_bom">Hardware BOM</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_close_menu">Close navigation menu</string>
+    <string name="cd_brand_emblem">Piezo Grid geometric hardware emblem</string>
+    <string name="cd_diagonal_arrow">Diagonal action arrow</string>
+    <string name="cd_hero_canvas">Interactive 3D piezoelectric laser security corridor visualization</string>
+    <string name="cd_scroll_art_canvas">Scroll-scrubbed generative hardware digital art sequence</string>
+    <string name="cd_scope_canvas">Live dual-channel voltage rectification oscilloscope</string>
+    <string name="section_sequence_kicker">00 // SCROLL-DRIVEN DIGITAL ART SEQUENCE</string>
+    <string name="section_calc_kicker">01 // REAL-TIME PHYSICS ENGINE</string>
+    <string name="section_calc_title">Current &amp; Energy Yield Estimator</string>
+    <string name="section_trace_kicker">02 // HARDWARE SIGNAL TRACE</string>
+    <string name="section_trace_title">Arduino Uno R3 Event &amp; Span Waterfall</string>
+    <string name="section_arch_kicker">03 // SYSTEM ARCHITECTURE</string>
+    <string name="section_arch_title">Mechanical, Power &amp; Embedded Subsystems</string>
+    <string name="section_bom_kicker">04 // HARDWARE BILL OF MATERIALS</string>
+    <string name="section_bom_title">Low-Cost &amp; Sustainable Component Ledger</string>
+    <string name="footer_subtitle">WALK-IN PIEZOELECTRIC LASER SECURITY MAZE</string>
+    <string name="footer_specs">5.0m × 1.25m × 3.0m · 30 × 34mm PIEZO · UNO_R3</string>
+</resources>
